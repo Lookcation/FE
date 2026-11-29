@@ -1,0 +1,55 @@
+name: "Bug (버그 제보)"
+description: 화면 표시, 사용자 조작, API 연동에서 발견한 문제를 제보합니다.
+title: "[BUG] "
+labels:
+  - "bug"
+
+body:
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: "📌 어떤 문제가 발생했나요?"
+      description: "문제가 발생한 페이지 주소나 메뉴 이름과 실제 동작을 적어 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "📝 재현 방법"
+      description: "문제가 발생하기까지 어떤 순서로 조작했는지 적어 주세요."
+      placeholder: |
+        1. 문제가 발생한 페이지를 엽니다.
+        2. 문제가 발생하기 전까지 한 동작을 적습니다.
+        3. 어떤 문제가 나타나는지 확인합니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: "✅ 기대한 동작"
+      description: "같은 상황에서 어떤 동작이 나와야 하는지 적어 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "💻 재현 환경"
+      description: "문제가 발생한 환경을 적어 주세요."
+      placeholder: |
+        - 환경 (로컬 또는 배포 URL)
+        - 기기 및 OS
+        - 브라우저 및 버전
+        - 화면 너비 또는 모바일·데스크톱
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: "🔗 참고 자료 (선택)"
+      description: "스크린샷, 화면 녹화, 콘솔 오류 또는 실패한 API 응답을 첨부해 주세요."
+    validations:
+      required: false
