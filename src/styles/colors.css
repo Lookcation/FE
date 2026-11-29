@@ -1,0 +1,19 @@
+:root {
+  --lc-color-primary: #FF1683;
+  --lc-color-pink-secondary: #FF71B3;
+  --lc-color-icon-theme: #FF9DCB;
+  --lc-color-icon-theme-accent: #FF1685;
+  --lc-color-text: #1A1A1A;
+  --lc-color-text-secondary: #555555;
+  --lc-color-text-meta: #777777;
+  --lc-color-surface: #FDFDFD;
+  --lc-color-surface-muted: #F6F6F6;
+  --lc-color-skeleton: #F1F1F1;
+  --lc-color-divider: #EEEEEE;
+  --lc-color-border: #D9D9D9;
+  --lc-color-photo-overlay: rgb(18 18 18 / 24%);
+  --lc-color-sheet-overlay: rgb(0 0 0 / 22%);
+  --lc-color-map-park: #DCE8D5;
+  --lc-color-map-label: #6F7465;
+  --lc-color-map-road: #FFFEFA;
+}
