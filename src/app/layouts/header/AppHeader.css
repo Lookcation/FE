@@ -1,0 +1,44 @@
+.app-header {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  min-block-size: calc(64px + env(safe-area-inset-top, 0px));
+  padding-block-start: calc(1px + env(safe-area-inset-top, 0px));
+  padding-inline: max(9px, env(safe-area-inset-left, 0px))
+    max(9px, env(safe-area-inset-right, 0px));
+  border-block-end: 1px solid var(--lc-color-divider);
+  background-color: var(--lc-color-surface);
+}
+
+.app-header--detail {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+
+.app-header__logo,
+.app-header__control {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+}
+
+.app-header__logo {
+  justify-self: start;
+  padding-inline: 11px;
+}
+
+.app-header--detail .app-header__logo {
+  justify-self: center;
+  padding-inline: 0;
+}
+
+.app-header__control {
+  inline-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+button.app-header__control:enabled {
+  cursor: pointer;
+}

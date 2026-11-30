@@ -1,10 +1,11 @@
+import { AppRoutes } from './app/router/routes'
 import './App.css'
 
 function App() {
   return (
-    <main className="app-shell">
-      <h1>Lookcation</h1>
-    </main>
+    <div className="app-shell">
+      <AppRoutes pathname={window.location.pathname} />
+    </div>
   )
 }
 

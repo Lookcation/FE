@@ -1,0 +1,9 @@
+.tab-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tab-layout > main {
+  flex: 1;
+}
