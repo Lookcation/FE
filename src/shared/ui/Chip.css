@@ -1,0 +1,29 @@
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--lc-color-divider);
+  border-radius: var(--lc-radius-100);
+  background: var(--lc-color-surface);
+  color: var(--lc-color-text-meta);
+  font: var(--lc-type-area);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.chip--plain {
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  font: var(--lc-type-location);
+  line-height: 16px;
+}
+
+.chip__label {
+  /* Center the visible Korean glyphs alongside the icon. */
+  transform: translateY(-1px);
+}
