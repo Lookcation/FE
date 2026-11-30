@@ -202,12 +202,22 @@
   margin-block-start: 12px;
 }
 
+.app-content:has(.salon-filter-empty) {
+  display: grid;
+}
+
+.salon-list-page:has(.salon-filter-empty) {
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 19px;
+}
+
 .salon-filter-empty {
+  flex: 1;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: 24px;
-  min-height: max(260px, calc(100dvh - 350px));
   text-align: center;
 }
 
@@ -234,4 +244,27 @@
   border-color: #e8e8e8;
   box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
   color: var(--lc-color-text);
+}
+
+.salon-filter-empty + .salon-list-map {
+  position: static;
+  align-self: center;
+  transform: none;
+}
+
+@media (max-height: 550px) {
+  .salon-list-page:has(.salon-filter-empty) {
+    padding-block: 8px;
+  }
+
+  .salon-list-toolbar:has(+ .salon-filter-empty) {
+    gap: 4px;
+    padding-block: 4px;
+  }
+
+  .salon-filter-empty {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+  }
 }
