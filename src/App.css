@@ -12,6 +12,10 @@
   padding: 24px 20px;
 }
 
+.app-content--flush {
+  padding: 0;
+}
+
 .app-content h1 {
   margin: 0;
   font: var(--lc-type-style-title);
