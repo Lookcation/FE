@@ -15,6 +15,12 @@
   white-space: nowrap;
 }
 
+.chip[data-applied] {
+  border-color: var(--lc-color-primary);
+  color: var(--lc-color-primary);
+  font-weight: 600;
+}
+
 .chip--plain {
   min-height: 22px;
   padding: 0;
