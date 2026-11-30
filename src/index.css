@@ -3,6 +3,7 @@
 @import './styles/radius.css';
 
 :root {
+  --lc-app-max-width: 430px;
   color-scheme: light;
   -webkit-tap-highlight-color: transparent;
   color: var(--lc-color-text);
