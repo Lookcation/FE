@@ -1,0 +1,14 @@
+.icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.icon-button:enabled {
+  cursor: pointer;
+}

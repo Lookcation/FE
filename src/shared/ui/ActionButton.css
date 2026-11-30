@@ -1,0 +1,30 @@
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--lc-color-divider);
+  border-radius: var(--lc-radius-8);
+  background: transparent;
+  color: var(--lc-color-text);
+}
+
+.action-button--primary {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: var(--lc-color-primary);
+  color: var(--lc-color-surface);
+  font-weight: 600;
+}
+
+.action-button--text {
+  min-height: auto;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  color: var(--lc-color-text-meta);
+  font: var(--lc-type-caption);
+}
