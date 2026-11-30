@@ -1,0 +1,80 @@
+.salon-overview {
+  display: grid;
+  gap: 20px;
+  padding: 20px 20px 24px;
+}
+
+.salon-gallery {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.salon-gallery__hero,
+.salon-gallery__thumbnails .salon-image {
+  width: 100%;
+  border-radius: var(--lc-radius-8);
+}
+
+.salon-gallery__hero {
+  aspect-ratio: 350 / 262;
+}
+
+.salon-gallery__thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.salon-gallery__thumbnails button {
+  padding: 0;
+  border: 0;
+  border-radius: var(--lc-radius-8);
+  background: transparent;
+  cursor: pointer;
+}
+
+.salon-gallery__thumbnails .salon-image {
+  aspect-ratio: 110 / 72;
+}
+
+.salon-overview__intro {
+  display: grid;
+  gap: 10px;
+}
+
+.salon-overview__intro p,
+.salon-overview__intro h1 {
+  margin: 0;
+}
+
+.salon-overview__intro h1 {
+  font: var(--lc-type-style-title);
+}
+
+.salon-overview__area,
+.salon-overview__description,
+.salon-overview__price span {
+  color: var(--lc-color-text-meta);
+}
+
+.salon-overview__area {
+  font: var(--lc-type-area);
+}
+
+.salon-overview__description {
+  font: var(--lc-type-paragraph);
+}
+
+.salon-overview__price {
+  display: grid;
+  gap: 2px;
+}
+
+.salon-overview__price span {
+  font: var(--lc-type-travel-tag);
+}
+
+.salon-overview__price strong {
+  font: 600 23px/normal var(--lc-font-ui);
+}
