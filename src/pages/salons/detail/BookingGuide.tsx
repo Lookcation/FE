@@ -1,5 +1,4 @@
 import { IconButton } from '../../../shared/ui/IconButton'
-import { useState } from 'react'
 import copyIcon from '../../../assets/icons/ic_copy.svg'
 
 const questions = [
@@ -9,14 +8,8 @@ const questions = [
 ]
 
 export function BookingGuide() {
-  const [notice, setNotice] = useState('')
-  async function copy(phrase: string) {
-    try {
-      await navigator.clipboard.writeText(phrase)
-      setNotice('문의 문장을 복사했어요.')
-    } catch {
-      setNotice('문장을 길게 눌러 복사해 주세요.')
-    }
+  function copy(phrase: string) {
+    void navigator.clipboard?.writeText(phrase).catch(() => undefined)
   }
 
   return (
@@ -40,7 +33,6 @@ export function BookingGuide() {
           </div>
         ))}
         <p>날짜와 시간은 실제 문의 전에 수정해 주세요.</p>
-        {notice && <p role="status">{notice}</p>}
       </section>
     </>
   )
