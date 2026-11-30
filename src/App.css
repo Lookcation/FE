@@ -1,7 +1,7 @@
 .app-shell {
   display: flex;
   flex-direction: column;
-  max-inline-size: 390px;
+  max-inline-size: 430px;
   min-block-size: 100vh;
   min-block-size: 100dvh;
   margin-inline: auto;
@@ -10,6 +10,10 @@
 
 .app-content {
   padding: 24px 20px;
+}
+
+.app-content--flush {
+  padding: 0;
 }
 
 .app-content h1 {

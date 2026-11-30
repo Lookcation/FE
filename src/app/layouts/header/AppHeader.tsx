@@ -8,7 +8,7 @@ import './AppHeader.css'
 
 type AppHeaderProps =
   | { variant: 'main'; onSearch?: () => void }
-  | { variant: 'detail'; backHref: string; onBookmark?: () => void }
+  | { variant: 'detail'; backHref: string; onBookmark?: () => void; hideBookmark?: boolean }
 
 function goBack(event: MouseEvent<HTMLAnchorElement>) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -40,15 +40,17 @@ export function AppHeader(props: AppHeaderProps) {
       <a className="app-header__logo" href="/" aria-label="Lookcation 홈">
         <img src={isDetail ? detailLogo : mainLogo} alt="" />
       </a>
-      <button
-        className="app-header__control"
-        type="button"
-        aria-label={isDetail ? '저장' : '검색'}
-        disabled={!action}
-        onClick={action}
-      >
-        <img src={isDetail ? bookmarkIcon : searchIcon} alt="" width={22} height={22} />
-      </button>
+      {(!isDetail || !props.hideBookmark) && (
+        <button
+          className="app-header__control"
+          type="button"
+          aria-label={isDetail ? '저장' : '검색'}
+          disabled={!action}
+          onClick={action}
+        >
+          <img src={isDetail ? bookmarkIcon : searchIcon} alt="" width={22} height={22} />
+        </button>
+      )}
     </header>
   )
 }

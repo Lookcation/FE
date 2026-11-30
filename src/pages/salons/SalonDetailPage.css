@@ -1,0 +1,47 @@
+.salon-detail-status {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 20px 78px;
+  text-align: center;
+}
+
+.salon-detail-status__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--lc-color-skeleton);
+}
+
+.salon-detail-status h1 {
+  margin: 0 0 8px;
+  font: var(--lc-type-title-alt);
+  letter-spacing: -0.6px;
+}
+
+.salon-detail-status p {
+  margin: 0;
+  color: var(--lc-color-text-meta);
+  font: var(--lc-type-paragraph);
+}
+
+.salon-detail-status a,
+.salon-detail-status button {
+  display: grid;
+  place-items: center;
+  min-width: 112px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--lc-color-border);
+  border-radius: var(--lc-radius-8);
+  background: var(--lc-color-surface);
+  color: var(--lc-color-text);
+  font: 500 13px/18px var(--lc-font-ui);
+  text-decoration: none;
+  cursor: pointer;
+}

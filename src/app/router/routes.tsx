@@ -1,5 +1,6 @@
 import { HomePage } from '../../pages/home/HomePage'
 import { SalonsPage } from '../../pages/salons/SalonsPage'
+import { SalonDetailPage } from '../../pages/salons/SalonDetailPage'
 import { SavedPage } from '../../pages/saved/SavedPage'
 import { StyleDetailPage } from '../../pages/styles/StyleDetailPage'
 import { StylesPage } from '../../pages/styles/StylesPage'
@@ -35,6 +36,7 @@ const tabRoutes = [
     icon: salonsIcon,
     activeIcon: salonsActiveIcon,
     Page: SalonsPage,
+    padded: false,
   },
   {
     path: '/saved',
@@ -44,6 +46,14 @@ const tabRoutes = [
     Page: SavedPage,
   },
 ]
+
+function decodeSalonId(segment: string) {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return ''
+  }
+}
 
 export function AppRoutes({ pathname }: { pathname: string }) {
   const path = pathname.replace(/\/$/, '') || '/'
@@ -55,11 +65,17 @@ export function AppRoutes({ pathname }: { pathname: string }) {
     return (
       <>
         <AppHeader variant="main" />
-        <TabLayout links={tabRoutes} activePath={path}>
+        <TabLayout links={tabRoutes} activePath={path} padded={tabRoute.padded}>
           <Page />
         </TabLayout>
       </>
     )
+  }
+
+  const salonRoute = /^\/salons\/([^/]+)$/.exec(path)
+  if (salonRoute) {
+    const id = decodeSalonId(salonRoute[1])
+    return <SalonDetailPage key={id} id={id} />
   }
 
   if (/^\/styles\/[^/]+$/.test(path)) {

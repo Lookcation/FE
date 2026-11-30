@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
   color: var(--lc-color-text);
   background-color: var(--lc-color-surface);
 }
@@ -25,6 +26,10 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 :focus-visible {

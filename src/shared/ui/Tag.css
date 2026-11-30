@@ -1,0 +1,15 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  border-radius: var(--lc-radius-100);
+  background: var(--lc-color-photo-overlay);
+  color: var(--lc-color-surface);
+  font: var(--lc-type-travel-tag);
+}
+
+.tag__label {
+  transform: translateY(-1px);
+}

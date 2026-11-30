@@ -1,0 +1,48 @@
+.salon-section {
+  display: grid;
+  gap: 16px;
+  padding: 24px 20px;
+  border-top: 1px solid var(--lc-color-divider);
+}
+
+.salon-section h2, .salon-section h3, .salon-section p { margin: 0; }
+.salon-section h2 { font: var(--lc-type-screen-title); }
+.salon-section h3 { font: 500 14px/20px var(--lc-font-ui); }
+.salon-section p { color: var(--lc-color-text-meta); font: var(--lc-type-paragraph); }
+.salon-section h3 + p { margin-top: 6px; }
+
+.salon-menu-row {
+  display: grid;
+  gap: 4px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--lc-color-divider);
+}
+
+.salon-price-row, .salon-phrase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.salon-price-row strong { flex: none; font: 600 14px/20px var(--lc-font-ui); }
+.salon-coupons, .salon-extras { display: grid; gap: 8px; }
+.salon-extras .salon-price-row, .salon-extras strong { font-size: 12px; }
+.salon-coupon { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; }
+.salon-coupon > .salon-image { height: 80px; border-radius: var(--lc-radius-8); }
+.salon-style-photos { display: flex; gap: 10px; overflow: auto; }
+.salon-style-photos .salon-image { flex: 0 0 160px; height: 200px; border-radius: var(--lc-radius-8); }
+
+.salon-location {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 112px;
+  padding: 10px;
+  border-radius: var(--lc-radius-8);
+  background: var(--lc-color-surface-muted);
+  font: var(--lc-type-area);
+}
+.salon-location p { font-size: 11px; }
+
+.salon-booking { padding: 20px 20px max(32px, env(safe-area-inset-bottom)); }
