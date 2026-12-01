@@ -1,7 +1,7 @@
 import { Chip } from '../../shared/ui/Chip'
+import { SalonCard } from '../../features/salons/components/SalonCard'
 import mapIcon from '../../assets/icons/ic_map.svg'
 import { useSalonList } from '../../features/salons/useSalons'
-import { SalonCard } from './list/SalonCard'
 import { SalonListToolbar } from './list/SalonListToolbar'
 import './list/SalonList.css'
 
