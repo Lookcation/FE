@@ -2,18 +2,26 @@ import { AppHeader } from '../../app/layouts/header/AppHeader'
 import connectionIcon from '../../assets/icons/ic_connection_unavailable.svg'
 import unavailableIcon from '../../assets/icons/ic_content_unavailable.svg'
 import { useSalonDetail } from '../../features/salons/useSalons'
+import { useSalonBookmark } from '../../features/salons/useSalonBookmarks'
 import { SalonInformation } from './detail/SalonInformation'
 import { SalonOverview } from './detail/SalonOverview'
 import './SalonDetailPage.css'
 
 export function SalonDetailPage({ id }: { id: string }) {
   const query = useSalonDetail(id)
+  const { saved, toggle } = useSalonBookmark(id)
   const salon = query.status === 'success' ? query.data : null
   const failed = query.status === 'error'
 
   return (
     <>
-      <AppHeader variant="detail" backHref="/salons" hideBookmark={!salon} />
+      <AppHeader
+        variant="detail"
+        backHref="/salons"
+        hideBookmark={!salon}
+        bookmarked={saved}
+        onBookmark={toggle}
+      />
       {salon ? (
         <main className="salon-detail-page">
           <SalonOverview salon={salon} />
