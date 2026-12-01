@@ -1,0 +1,64 @@
+html:has(.bottom-sheet:modal) {
+  overflow: hidden;
+}
+
+.bottom-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: var(--lc-app-max-width);
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--lc-radius-20) var(--lc-radius-20) 0 0;
+  background: var(--lc-color-surface);
+  color: var(--lc-color-text);
+}
+
+.bottom-sheet::backdrop {
+  background: var(--lc-color-sheet-overlay);
+}
+
+.bottom-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 84dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-sheet__handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bottom-sheet__handle::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  border-radius: var(--lc-radius-100);
+  background: var(--lc-color-border);
+}
+
+.bottom-sheet__handle:focus-visible {
+  outline-offset: -3px;
+}
+
+.bottom-sheet__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bottom-sheet__footer {
+  flex: none;
+  padding: 16px 20px 28px;
+  border-top: 1px solid var(--lc-color-divider);
+}
