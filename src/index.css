@@ -3,6 +3,7 @@
 @import './styles/radius.css';
 
 :root {
+  --lc-app-max-width: 430px;
   color-scheme: light;
   -webkit-tap-highlight-color: transparent;
   color: var(--lc-color-text);
@@ -18,6 +19,7 @@
 body {
   margin: 0;
   min-block-size: 100vh;
+  min-block-size: 100dvh;
   font: var(--lc-type-body);
 }
 

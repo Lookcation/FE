@@ -45,4 +45,11 @@
 }
 .salon-location p { font-size: 11px; }
 
-.salon-booking { padding: 20px 20px max(32px, env(safe-area-inset-bottom)); }
+.salon-booking {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  padding: 20px 20px max(32px, env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--lc-color-divider);
+  background: var(--lc-color-surface);
+}

@@ -1,7 +1,7 @@
 .app-shell {
   display: flex;
   flex-direction: column;
-  max-inline-size: 430px;
+  max-inline-size: var(--lc-app-max-width);
   min-block-size: 100vh;
   min-block-size: 100dvh;
   margin-inline: auto;

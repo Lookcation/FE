@@ -25,19 +25,65 @@
   display: grid;
   gap: 16px;
   margin-inline: -20px;
-  padding: 12px 20px 16px;
+  padding-block: 12px 16px;
   background: var(--lc-color-surface);
 }
 
 .salon-list-filters {
   display: flex;
   gap: 6px;
+  padding-inline: 20px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .salon-list-sort {
   justify-self: end;
+  margin-inline-end: 20px;
+}
+
+.salon-sort-options {
+  padding: 0 20px 20px;
+}
+
+.salon-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.salon-sort-option:has(:checked) {
+  color: var(--lc-color-primary);
+  font-weight: 600;
+}
+
+.salon-sort-option input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.salon-sort-option input:checked {
+  background: url('../../../assets/icons/ic_check.svg') center no-repeat;
+}
+
+.salon-filter-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.salon-filter-actions .action-button {
+  font: var(--lc-type-screen-title);
+}
+
+.salon-filter-reset {
+  flex: 0 0 88px;
+  color: var(--lc-color-text-meta);
 }
 
 .salon-list-message {
@@ -50,6 +96,40 @@
   margin-block-start: 12px;
 }
 
+.app-content:has(.salon-filter-empty) {
+  display: grid;
+}
+
+.salon-list-page:has(.salon-filter-empty) {
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 19px;
+}
+
+.salon-filter-empty {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.salon-filter-empty h2 {
+  margin: 0 0 8px;
+  font: var(--lc-type-title-alt);
+}
+
+.salon-filter-empty p {
+  color: var(--lc-color-text-meta);
+  font: var(--lc-type-paragraph);
+}
+
+.salon-filter-empty .action-button {
+  min-height: 36px;
+  color: var(--lc-color-primary);
+}
+
 .salon-list-map {
   position: fixed;
   inset-block-end: calc(99px + env(safe-area-inset-bottom, 0px));
@@ -58,4 +138,27 @@
   border-color: #e8e8e8;
   box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
   color: var(--lc-color-text);
+}
+
+.salon-filter-empty + .salon-list-map {
+  position: static;
+  align-self: center;
+  transform: none;
+}
+
+@media (max-height: 550px) {
+  .salon-list-page:has(.salon-filter-empty) {
+    padding-block: 8px;
+  }
+
+  .salon-list-toolbar:has(+ .salon-filter-empty) {
+    gap: 4px;
+    padding-block: 4px;
+  }
+
+  .salon-filter-empty {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+  }
 }
