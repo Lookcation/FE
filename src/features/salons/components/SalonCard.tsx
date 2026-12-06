@@ -1,13 +1,23 @@
+import { memo } from 'react'
 import { IconButton } from '../../../shared/ui/IconButton'
-import { SalonImage } from '../../../features/salons/components/SalonImage'
+import { SalonImage } from './SalonImage'
 import { Tag } from '../../../shared/ui/Tag'
 import bookmarkIcon from '../../../assets/icons/ic_salon_bookmark.svg'
+import savedBookmarkIcon from '../../../assets/icons/ic_salon_bookmark_saved.svg'
 import clockIcon from '../../../assets/icons/ic_clock.svg'
 import pinIcon from '../../../assets/icons/ic_map_pin.svg'
-import { formatYen } from '../../../features/salons/formatYen'
-import type { SalonSummary } from '../../../features/salons/types'
+import { formatYen } from '../formatYen'
+import type { SalonSummary } from '../types'
+import { useSalonBookmark } from '../useSalonBookmarks'
+import './SalonCard.css'
 
-export function SalonCard({ salon }: { salon: SalonSummary }) {
+type SalonCardProps = {
+  salon: SalonSummary
+}
+
+export const SalonCard = memo(function SalonCard({ salon }: SalonCardProps) {
+  const { saved, toggle } = useSalonBookmark(salon.id)
+
   return (
     <article className="salon-card">
       <a className="salon-card__link" href={`/salons/${encodeURIComponent(salon.id)}`}>
@@ -28,7 +38,13 @@ export function SalonCard({ salon }: { salon: SalonSummary }) {
           </div>
         </div>
       </a>
-      <IconButton className="salon-card__bookmark" icon={bookmarkIcon} aria-label={`${salon.name} 저장`} disabled />
+      <IconButton
+        className="salon-card__bookmark"
+        icon={saved ? savedBookmarkIcon : bookmarkIcon}
+        aria-label={`${salon.name} 저장`}
+        aria-pressed={saved}
+        onClick={toggle}
+      />
     </article>
   )
-}
+})
